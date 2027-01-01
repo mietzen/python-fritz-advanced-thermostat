@@ -1,6 +1,6 @@
 name: Auto Merge Dependabot
 on:
-  pull_request:
+  pull_request_target:
     types:
       - opened
     branches:
@@ -16,7 +16,6 @@ jobs:
     runs-on: ubuntu-26.04
     if: github.actor == 'dependabot[bot]'
     steps:
-      - uses: actions/checkout@v7
       - uses: actions/create-github-app-token@v3
         id: generate-token
         with:
